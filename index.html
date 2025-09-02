@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project 2 - Character Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h2>Message Box</h2>
+  <p>Type your message below (200 characters max):</p>
+
+  <textarea id="message" placeholder="Type your message..."></textarea>
+  <div class="counter" id="charCounter">0/200 characters</div>
+  <div class="warning" id="warningMessage">You have reached the maximum character limit.</div>
+
+  <script>
+    const textArea = document.getElementById("message");
+    const charCounter = document.getElementById("charCounter");
+    const warningMessage = document.getElementById("warningMessage");
+    const maxChars = 200;
+
+    textArea.addEventListener("input", () => {
+      let text = textArea.value;
+
+      if (text.length > maxChars) {
+        text = text.substring(0, maxChars);
+        textArea.value = text;
+        warningMessage.style.display = "block";
+      } else {
+        warningMessage.style.display = "none";
+      }
+
+      charCounter.textContent = ${text.length}/${maxChars} characters;
+    });
+  </script>
+
+</body>
+</html>
